@@ -18,6 +18,16 @@ import OpeningCurtain from './OpeningCurtain';
 import Countdown from './Countdown';
 import styles from './InvitationExperience.module.css';
 
+const AMBIENT_MOTES = [
+  { left: '8%', duration: '15s', delay: '0s' },
+  { left: '19%', duration: '18s', delay: '3s' },
+  { left: '33%', duration: '14s', delay: '6s' },
+  { left: '49%', duration: '17s', delay: '1.5s' },
+  { left: '64%', duration: '16s', delay: '4.5s' },
+  { left: '78%', duration: '19s', delay: '2s' },
+  { left: '89%', duration: '15s', delay: '7s' },
+];
+
 function downloadCalendarInvite() {
   const icsLines = [
     'BEGIN:VCALENDAR',
@@ -98,6 +108,35 @@ export default function InvitationExperience() {
       }`}
     >
       <OpeningCurtain isOpen={coverOpen} onEnter={() => setCoverOpen(false)} />
+
+      {!coverOpen && (
+        <div className={styles.ambientLayer} aria-hidden="true">
+          {AMBIENT_MOTES.map((mote, index) => (
+            <span
+              key={index}
+              className={styles.ambientMote}
+              style={{
+                left: mote.left,
+                '--mote-duration': mote.duration,
+                '--mote-delay': mote.delay,
+              }}
+            />
+          ))}
+        </div>
+      )}
+
+      {!coverOpen && hasMapUrl && (
+        <a
+          href={INVITATION_DATA.event.venueMapUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.floatingLocationBtn}
+          aria-label={`View location for ${INVITATION_DATA.event.venueName}`}
+        >
+          <MapPin size={16} strokeWidth={1.8} aria-hidden="true" />
+          <span>Location</span>
+        </a>
+      )}
 
       <main className={styles.mainContent} aria-hidden={coverOpen}>
         {/* 1. Main Hero Section */}

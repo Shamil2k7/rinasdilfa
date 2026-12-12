@@ -1,5 +1,6 @@
 .section {
   position: relative;
+  z-index: 2;
   padding: clamp(56px, 8vw, 88px) 20px;
   background-color: var(--rd-burgundy);
   background-image:

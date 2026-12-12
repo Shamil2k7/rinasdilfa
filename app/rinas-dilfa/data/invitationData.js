@@ -33,8 +33,7 @@ export const INVITATION_DATA = {
     timeDisplay: '11:00 AM',
     isoTarget: '2026-12-20T11:00:00+05:30',
     venueName: 'HILL VIEW Convention Center',
-    // Populate with the confirmed Google Maps share/embed URL when supplied.
-    venueMapUrl: '',
+    venueMapUrl: 'https://share.google/RuhdDjXra2zHaT2KK',
   },
   closing: {
     message: 'Your presence and duas will make our day more special.',

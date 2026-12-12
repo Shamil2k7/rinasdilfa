@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/rinas-dilfa"
+    },
+    {
+      "source": "/rinas-dilfa-static/_next/:path*",
+      "destination": "/rinas-dilfa/_next/:path*"
+    },
+    {
+      "source": "/rinas-dilfa-static/:path*",
+      "destination": "/rinas-dilfa/:path*"
+    }
+  ]
+}
