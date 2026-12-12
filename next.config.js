@@ -1,13 +1,6 @@
 /** @type {import('next').NextConfig} */
-const basePath = '/rinas-dilfa';
-
 const nextConfig = {
-  reactStrictMode: true,
-  basePath,
-  assetPrefix: basePath,
-  images: {
-    unoptimized: true,
-  },
+  basePath: '/rinas-dilfa',
 };
 
 module.exports = nextConfig;
