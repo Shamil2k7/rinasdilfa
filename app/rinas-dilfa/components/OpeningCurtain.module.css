@@ -1,0 +1,188 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 28px);
+  background-color: var(--rd-burgundy-dark);
+  background-image:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(75, 9, 21, 0.92) 0%,
+      rgba(49, 6, 14, 0.98) 100%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23C5A16B' stroke-width='0.65' stroke-opacity='0.28'%3E%3Cpath d='M32 4 L39 25 L60 32 L39 39 L32 60 L25 39 L4 32 L25 25 Z'/%3E%3Crect x='14' y='14' width='36' height='36' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Cpath d='M0 0 L14 14 M64 0 L50 14 M0 64 L14 50 M64 64 L50 50'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: cover, 64px 64px;
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.85s;
+}
+
+.overlayClosing {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.latticeBackdrop {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23C5A16B' stroke-width='0.7' stroke-opacity='0.22'%3E%3Cpolygon points='28,2 34,18 50,12 38,28 54,28 38,34 50,44 34,38 28,54 22,38 6,44 18,34 2,28 18,22 6,12 22,18'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 56px;
+  pointer-events: none;
+}
+
+.archCard {
+  position: relative;
+  width: min(100%, 490px);
+  min-height: min(88dvh, 730px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(32px, 6vw, 56px) clamp(24px, 5vw, 44px);
+  text-align: center;
+  background: radial-gradient(
+    ellipse at 50% 45%,
+    #520b18 0%,
+    var(--rd-burgundy) 58%,
+    var(--rd-burgundy-dark) 100%
+  );
+  border-radius: 22px;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.55),
+    inset 0 0 60px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  animation: rdCoverArrive 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.archFrameSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.monogramTrigger {
+  background: transparent;
+  border: none;
+  padding: 6px;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.monogramTrigger:hover {
+  transform: scale(1.03);
+}
+
+.monogramTrigger:focus-visible {
+  outline: 2px solid var(--rd-gold-accent);
+  outline-offset: 6px;
+}
+
+.coupleLabel {
+  margin: 6px 0 0;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(0.95rem, 2.2vw, 1.125rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--rd-gold-accent);
+  text-transform: uppercase;
+}
+
+.dateLabel {
+  margin: 0;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  color: rgba(197, 161, 107, 0.88);
+}
+
+.enterButton {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 28px;
+  background: linear-gradient(
+    180deg,
+    rgba(167, 122, 67, 0.16) 0%,
+    rgba(167, 122, 67, 0.06) 100%
+  );
+  border: 1px solid var(--rd-gold-accent);
+  border-radius: 2px;
+  color: var(--rd-cream);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  position: relative;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.enterButton::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(197, 161, 107, 0.35);
+  pointer-events: none;
+}
+
+.enterButton:hover {
+  background-color: rgba(197, 161, 107, 0.22);
+  border-color: var(--rd-cream);
+  color: var(--rd-ivory);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.enterButton:active {
+  transform: translateY(0);
+}
+
+.enterButton:focus-visible {
+  outline: 2px solid var(--rd-cream);
+  outline-offset: 4px;
+}
+
+.hintText {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(248, 233, 212, 0.55);
+}
+
+@keyframes rdCoverArrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

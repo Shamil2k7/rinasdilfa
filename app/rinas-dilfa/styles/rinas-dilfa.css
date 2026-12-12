@@ -1,0 +1,50 @@
+/* Scoped root styles strictly for /rinas-dilfa */
+
+.rd-root {
+  --rd-burgundy: #4b0915;
+  --rd-burgundy-dark: #31060e;
+  --rd-burgundy-mid: #3e0711;
+  --rd-cream: #f8e9d4;
+  --rd-cream-warm: #f3dec1;
+  --rd-ivory: #fff8ed;
+  --rd-gold: #a77a43;
+  --rd-gold-accent: #c5a16b;
+  --rd-gold-soft: rgba(197, 161, 107, 0.35);
+  --rd-brown: #6b4329;
+  --rd-brown-deep: #4e2f1b;
+
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
+  background-color: var(--rd-cream);
+  color: var(--rd-brown);
+  font-family: var(--font-cormorant), Georgia, 'Times New Roman', serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+.rd-root *,
+.rd-root *::before,
+.rd-root *::after {
+  box-sizing: border-box;
+}
+
+.rd-root ::selection {
+  background-color: var(--rd-burgundy);
+  color: var(--rd-cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rd-root {
+    scroll-behavior: auto;
+  }
+
+  .rd-root *,
+  .rd-root *::before,
+  .rd-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

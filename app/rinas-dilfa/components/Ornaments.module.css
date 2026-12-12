@@ -1,0 +1,75 @@
+.monogramWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.monogramSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sizeSm {
+  width: 92px;
+}
+
+.sizeMd {
+  width: 126px;
+}
+
+.sizeLg {
+  width: 172px;
+}
+
+.monogramFloat {
+  animation: rdGentleFloat 6s ease-in-out infinite;
+}
+
+.dividerWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.dividerSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cornerSvg {
+  width: 44px;
+  height: 44px;
+  display: block;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .sizeLg {
+    width: 196px;
+  }
+
+  .sizeMd {
+    width: 142px;
+  }
+
+  .cornerSvg {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@keyframes rdGentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
