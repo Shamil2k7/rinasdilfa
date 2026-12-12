@@ -621,7 +621,7 @@
   position: relative;
   z-index: 2;
   overflow: clip;
-  padding: clamp(58px, 8vw, 94px) 20px clamp(54px, 7vw, 82px);
+  padding: clamp(58px, 8vw, 94px) 20px clamp(74px, 8vw, 92px);
   background-color: var(--rd-burgundy-dark);
   background-image:
     radial-gradient(

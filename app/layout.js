@@ -72,7 +72,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body style={{ margin: 0, padding: 0 }}>
         <div
-          className={`rd-root ${cormorant.variable} ${playfair.variable} ${greatVibes.variable} ${amiri.variable}`}
+          className={`rinas-dilfa-page rd-root ${cormorant.variable} ${playfair.variable} ${greatVibes.variable} ${amiri.variable}`}
         >
           {children}
         </div>

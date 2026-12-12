@@ -1,5 +1,6 @@
 /* Scoped root styles strictly for /rinas-dilfa */
 
+.rinas-dilfa-page,
 .rd-root {
   --rd-burgundy: #4b0915;
   --rd-burgundy-dark: #31060e;
@@ -24,22 +25,30 @@
   scroll-behavior: smooth;
 }
 
+.rinas-dilfa-page *,
+.rinas-dilfa-page *::before,
+.rinas-dilfa-page *::after,
 .rd-root *,
 .rd-root *::before,
 .rd-root *::after {
   box-sizing: border-box;
 }
 
+.rinas-dilfa-page ::selection,
 .rd-root ::selection {
   background-color: var(--rd-burgundy);
   color: var(--rd-cream);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .rinas-dilfa-page,
   .rd-root {
     scroll-behavior: auto;
   }
 
+  .rinas-dilfa-page *,
+  .rinas-dilfa-page *::before,
+  .rinas-dilfa-page *::after,
   .rd-root *,
   .rd-root *::before,
   .rd-root *::after {
